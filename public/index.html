@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام ترتيب الملفات الذكي | File Organizer System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="icon">📁</span>
+                <h1>نظام ترتيب الملفات الذكي</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">جاهز</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section card">
+                <h2>📂 إضافة مسار المجلد</h2>
+                <div class="input-group">
+                    <label for="folderPath">مسار المجلد:</label>
+                    <div class="input-with-button">
+                        <input
+                            type="text"
+                            id="folderPath"
+                            placeholder="/path/to/your/folder"
+                            dir="ltr"
+                        >
+                        <button id="validateBtn" class="btn btn-secondary">
+                            ✓ تحقق
+                        </button>
+                    </div>
+                    <small class="help-text">أدخل المسار الكامل للمجلد الذي تريد ترتيبه</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="projectName">اسم المشروع (اختياري):</label>
+                    <input
+                        type="text"
+                        id="projectName"
+                        placeholder="My Project"
+                    >
+                </div>
+
+                <div class="path-validation" id="pathValidation"></div>
+
+                <button id="organizeBtn" class="btn btn-primary" disabled>
+                    🚀 بدء الترتيب
+                </button>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="progress-section card" id="progressSection" style="display: none;">
+                <h2>⏳ جارِ العمل...</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">جارِ فحص الملفات...</p>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section" id="statsSection">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3 id="totalProjects">0</h3>
+                        <p>إجمالي المشاريع</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📄</div>
+                    <div class="stat-info">
+                        <h3 id="totalFiles">0</h3>
+                        <p>إجمالي الملفات</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📁</div>
+                    <div class="stat-info">
+                        <h3 id="totalFolders">0</h3>
+                        <p>إجمالي المجلدات</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects List -->
+            <section class="projects-section card">
+                <div class="section-header">
+                    <h2>📋 قائمة المشاريع</h2>
+                    <button id="refreshBtn" class="btn btn-secondary btn-small">
+                        🔄 تحديث
+                    </button>
+                </div>
+                <div id="projectsList" class="projects-list">
+                    <p class="empty-state">لا توجد مشاريع بعد. ابدأ بإضافة مسار مجلد جديد!</p>
+                </div>
+            </section>
+
+            <!-- Project Details Modal -->
+            <div id="projectModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="modalTitle">تفاصيل المشروع</h2>
+                        <button class="close-btn" id="closeModal">&times;</button>
+                    </div>
+                    <div class="modal-body" id="modalBody">
+                        <!-- سيتم ملؤه ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>نظام ترتيب الملفات الذكي - File Organizer System v1.0</p>
+            <p>مصمم لترتيب وتحليل الملفات بذكاء</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

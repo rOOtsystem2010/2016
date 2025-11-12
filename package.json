@@ -1,0 +1,19 @@
+{
+  "name": "file-organizer-system",
+  "version": "1.0.0",
+  "description": "Advanced file organization system with auto database and code analysis",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": ["file-organizer", "code-analyzer", "auto-database"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sql.js": "^1.10.3",
+    "mime-types": "^2.1.35"
+  }
+}
